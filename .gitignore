@@ -1,0 +1,7 @@
+out
+win-unpacked
+
+node_modules
+dist
+*.exe
+.env

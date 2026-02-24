@@ -1,0 +1,164 @@
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: monospace;
+  color: #00ff00;
+}
+
+.fade-in {
+  animation: fade 2s ease forwards;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.fade-line { animation: fadeIn 2s ease-in; }
+
+.zoom-in { animation: zoomIn 3s ease-in-out forwards; }
+@keyframes zoomIn { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+.distort { animation: distort 0.2s infinite alternate; }
+@keyframes distort { 0%{transform:skew(0,0)}25%{transform:skew(-2deg,2deg)}50%{transform:skew(2deg,-2deg)}75%{transform:skew(-1deg,-2deg)}100%{transform:skew(0,0)} }
+
+.glitch-overlay { position: fixed; inset:0; background: rgba(0,255,0,0.03); pointer-events: none; animation: flicker 0.1s infinite; }
+@keyframes flicker { 0%,50%,100% {opacity:0.03;} 25%,75% {opacity:0.06;} }
+
+.agent-overlay { position: fixed; inset:0; background:black; color:#0f0; display:flex; flex-direction:column; justify-content:center; align-items:center; font-size:24px; z-index:999; animation: glitch 0.2s infinite, pulse 1s infinite; }
+@keyframes glitch { 0%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(2px,-2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(2px,2px)}100%{transform:translate(0);} }
+@keyframes pulse { 0%{opacity:1}50%{opacity:0.6}100%{opacity:1} }
+
+.shake { animation: shake 0.3s infinite; }
+@keyframes shake { 0%{transform:translate(0)}25%{transform:translate(-5px,5px)}50%{transform:translate(5px,-5px)}75%{transform:translate(-5px,-5px)}100%{transform:translate(0)} }
+
+.boot-container {
+  position: fixed;
+  inset: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  font-size: 18px;
+  padding: 80px;
+  animation: flicker 0.15s infinite;
+}
+
+.boot-line {
+  opacity: 0;
+  animation: fadeLine 0.8s forwards;
+}
+
+@keyframes fadeLine {
+  to { opacity: 1; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.story-layer {
+  position: relative;
+  z-index: 10;
+  padding: 80px;
+}
+
+/* Smooth fade to black transition */
+.fade-black {
+  animation: fadeBlack 1.5s forwards;
+}
+
+@keyframes fadeBlack {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.dialogue-container {
+  position: relative;
+  z-index: 10;
+  animation: cinematicZoom 4s ease-in-out forwards;
+  transform-origin: center;
+}
+
+@keyframes cinematicZoom {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.dialogue-character {
+  font-size: 22px;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.dialogue-text {
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+@keyframes wrap {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.cinematic-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.cinematic-frame {
+  transition: transform 0.05s linear;
+}
+
+.letterbox {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: black;
+  z-index: 1000;
+  animation: letterboxSlide 1s ease forwards;
+}
+
+.letterbox.top {
+  top: -80px;
+}
+
+.letterbox.bottom {
+  bottom: -80px;
+}
+
+@keyframes letterboxSlide {
+  to {
+    top: 0;
+    bottom: 0;
+  }
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.scene-layer {
+  position: relative;
+  z-index: 10;
+}
